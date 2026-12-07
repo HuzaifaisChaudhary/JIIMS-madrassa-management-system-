@@ -18,7 +18,7 @@
 
 </div>
 
-> **Note:** every screenshot in this README uses fictional demo data. No real student, teacher or staff record is included in this repository.
+> **Note:** every screenshot in this README uses fictional demo data, and screens showing phone numbers, addresses or CNIC numbers are not included. No real student, teacher or staff record is in this repository.
 
 ## About
 
@@ -70,25 +70,23 @@ It is designed around how a madrassa actually works:
 
 ## Screenshots
 
+> All screenshots use fictional demo data. Screens and reports that show phone numbers, addresses or CNIC numbers are deliberately left out.
+
 | | |
 |---|---|
 | **Students:** grouped by class, with search and filters<br><img src="docs/screenshots/students.png" alt="Students list" /> | **Admission form:** Urdu input with Hijri and Gregorian dates<br><img src="docs/screenshots/add-student.png" alt="Add student form" /> |
-| **Student profile**<br><img src="docs/screenshots/student-profile.png" alt="Student profile" /> | **Student attendance history**<br><img src="docs/screenshots/student-attendance.png" alt="Student attendance tab" /> |
-| **Marking attendance by session**<br><img src="docs/screenshots/attendance.png" alt="Attendance marking" /> | **Class attendance history**<br><img src="docs/screenshots/attendance-history.png" alt="Class attendance history" /> |
-| **Exam results**<br><img src="docs/screenshots/results.png" alt="Results" /> | **Teachers**<br><img src="docs/screenshots/teachers.png" alt="Teachers" /> |
-| **Classes by department**<br><img src="docs/screenshots/classes.png" alt="Classes" /> | **Workers and staff**<br><img src="docs/screenshots/workers.png" alt="Workers" /> |
-| **Report options**<br><img src="docs/screenshots/reports.png" alt="Reports page" /> | **Notice generator**<br><img src="docs/screenshots/notice.png" alt="Notice generator" /> |
+| **Student attendance history**<br><img src="docs/screenshots/student-attendance.png" alt="Student attendance tab" /> | **Marking attendance by session**<br><img src="docs/screenshots/attendance.png" alt="Attendance marking" /> |
+| **Class attendance history**<br><img src="docs/screenshots/attendance-history.png" alt="Class attendance history" /> | **Exam results**<br><img src="docs/screenshots/results.png" alt="Results" /> |
+| **Classes by department**<br><img src="docs/screenshots/classes.png" alt="Classes" /> | **Report options**<br><img src="docs/screenshots/reports.png" alt="Reports page" /> |
 | **Backup and restore**<br><img src="docs/screenshots/backup.png" alt="Backup page" /> | **Hijri calendar settings**<br><img src="docs/screenshots/hijri-calendar.png" alt="Hijri calendar settings" /> |
 
 ### Printed reports
 
-Urdu reports are laid out right-to-left, with Urdu headings and connected Nastaliq lettering. Numbers, phone numbers and dates stay left-to-right so they read correctly.
+Urdu reports are laid out right-to-left, with Urdu headings and connected Nastaliq lettering. Numbers and dates stay left-to-right so they read correctly.
 
 | | |
 |---|---|
-| **Alumni report** (Urdu)<br><img src="docs/screenshots/report-alumni-urdu.png" alt="Alumni report in Urdu" /> | **Class report** (Urdu)<br><img src="docs/screenshots/report-class-urdu.png" alt="Class report in Urdu" /> |
 | **Active students, grouped by class** (Urdu)<br><img src="docs/screenshots/report-active-students-urdu.png" alt="Active students report in Urdu" /> | **Student report card** (Urdu)<br><img src="docs/screenshots/report-student-card-urdu.png" alt="Student report card in Urdu" /> |
-| **Teacher list** (English)<br><img src="docs/screenshots/report-teachers-english.png" alt="Teacher list in English" /> | |
 
 ## Tech stack
 
