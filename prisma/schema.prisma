@@ -1,0 +1,240 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:../database.db"
+}
+
+model Student {
+  id              String        @id @default(cuid())
+  admissionNo     String        @unique
+  rollNo          String
+  nameUrdu        String
+  nameEnglish     String?
+  fatherNameUrdu  String
+  fatherNameEng   String?
+  phone           String?
+  address         String?
+  photo           String?
+  remarks         String?
+
+  admissionDateGreg       String?
+  admissionDateHijriDay   Int?
+  admissionDateHijriMonth Int?
+  admissionDateHijriYear  Int?
+
+  status          String        @default("ACTIVE")
+
+  completedDate         String?
+  completedRemarks      String?
+  completedDateHijriDay   Int?
+  completedDateHijriMonth Int?
+  completedDateHijriYear  Int?
+  partialReason   String?
+  partialStage    String?
+
+  classId         String
+  class           Class         @relation(fields: [classId], references: [id])
+
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  isDeleted       Boolean       @default(false)
+
+  attendance      Attendance[]
+  results         Result[]
+  promotions      Promotion[]
+
+  @@index([classId])
+  @@index([status])
+  @@index([admissionNo])
+  @@index([rollNo, classId])
+}
+
+model Teacher {
+  id            String              @id @default(cuid())
+  nameUrdu      String
+  nameEnglish   String?
+  cnic          String
+  phone         String?
+  address       String?
+  photo         String?
+  subjects      String?
+  type          String
+
+  createdAt     DateTime            @default(now())
+  updatedAt     DateTime            @updatedAt
+  isDeleted     Boolean             @default(false)
+
+  attendance    TeacherAttendance[]
+  classAssignments ClassTeacher[]
+}
+
+model Worker {
+  id            String    @id @default(cuid())
+  name          String
+  phone         String?
+  cnic          String?
+  address       String?
+  photo         String?
+  designation   String?
+  joiningDate   String?
+  remarks       String?
+
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  isDeleted     Boolean   @default(false)
+
+  @@index([designation])
+}
+
+model Class {
+  id          String          @id @default(cuid())
+  name        String
+  type        String
+
+  parentId    String?
+  parent      Class?          @relation("ClassHierarchy", fields: [parentId], references: [id])
+  children    Class[]         @relation("ClassHierarchy")
+
+  students    Student[]
+  teachers    ClassTeacher[]
+
+  createdAt   DateTime        @default(now())
+
+  @@index([type])
+  @@index([parentId])
+}
+
+model ClassTeacher {
+  id          String   @id @default(cuid())
+  classId     String
+  teacherId   String
+  class       Class    @relation(fields: [classId], references: [id])
+  teacher     Teacher  @relation(fields: [teacherId], references: [id])
+  assignedAt  DateTime @default(now())
+  @@unique([classId, teacherId])
+}
+
+model Attendance {
+  id            String    @id @default(cuid())
+  studentId     String
+  student       Student   @relation(fields: [studentId], references: [id])
+
+  hijriDay      Int
+  hijriMonth    String
+  hijriYear     Int
+  gregDate      DateTime
+  session       String    @default("FULL_DAY") // FULL_DAY, MORNING, AFTERNOON, EVENING
+
+  status        String
+  leaveType     String?
+  remarks       String?
+  createdAt     DateTime  @default(now())
+
+  @@unique([studentId, hijriDay, hijriMonth, hijriYear, session])
+  @@index([studentId])
+  @@index([hijriMonth, hijriYear])
+  @@index([gregDate])
+  @@index([status])
+  @@index([session])
+}
+
+model TeacherAttendance {
+  id          String    @id @default(cuid())
+  teacherId   String
+  teacher     Teacher   @relation(fields: [teacherId], references: [id])
+
+  hijriDay    Int
+  hijriMonth  String
+  hijriYear   Int
+  gregDate    DateTime
+  session     String    @default("FULL_DAY")
+
+  status      String
+  leaveType   String?
+  remarks     String?
+  createdAt   DateTime  @default(now())
+
+  @@unique([teacherId, hijriDay, hijriMonth, hijriYear, session])
+  @@index([teacherId])
+  @@index([hijriMonth, hijriYear])
+}
+
+model Result {
+  id            String    @id @default(cuid())
+  studentId     String
+  student       Student   @relation(fields: [studentId], references: [id])
+  examType      String
+  classId       String
+  className     String
+  totalMarks    Int
+  obtainedMarks Int
+  percentage    Float
+  remarks       String?
+  hijriMonth    String?
+  hijriYear     Int?
+  gregDate      DateTime  @default(now())
+  createdAt     DateTime  @default(now())
+  @@index([studentId])
+  @@index([classId])
+  @@index([examType])
+}
+
+model Promotion {
+  id            String    @id @default(cuid())
+  studentId     String
+  student       Student   @relation(fields: [studentId], references: [id])
+  fromClassId   String
+  fromClassName String
+  toClassId     String
+  toClassName   String
+  promotedAt    DateTime  @default(now())
+  remarks       String?
+  @@index([studentId])
+}
+
+model Vacation {
+  id          String    @id @default(cuid())
+  title       String
+  startDate   DateTime
+  endDate     DateTime
+  reason      String?
+  createdAt   DateTime  @default(now())
+}
+
+model ActivityLog {
+  id          String    @id @default(cuid())
+  action      String
+  module      String
+  details     String
+  createdAt   DateTime  @default(now())
+  @@index([module])
+  @@index([createdAt])
+}
+
+model RecycleBin {
+  id          String    @id @default(cuid())
+  entityType  String
+  entityId    String
+  data        String
+  deletedAt   DateTime  @default(now())
+  @@index([entityType])
+}
+
+model HijriMonth {
+  id          String    @id @default(cuid())
+  monthName   String
+  monthNumber Int
+  year        Int
+  days        Int
+  @@unique([monthNumber, year])
+}
+
+model Settings {
+  id          String    @id @default(cuid())
+  key         String    @unique
+  value       String
+  updatedAt   DateTime  @updatedAt
+}

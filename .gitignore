@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-electron/
+release/
+*.tsbuildinfo
+
+# Local data — never commit real records
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+/backups/
+/uploads/
+/reports/
+*.zip
+
+# Environment and editor files
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
